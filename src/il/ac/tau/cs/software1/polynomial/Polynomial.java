@@ -80,7 +80,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		double[] co_sum = new double[Math.max(this.getDegree(), polynomial.getDegree())];
+		double[] co_sum = new double[Math.max(this.getDegree(), polynomial.getDegree()) + 1];
 		for (int i = 0; i < co_sum.length; i++) {
 			co_sum[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
@@ -107,7 +107,7 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		double val = 0.0;
-		for (int i = 0; i < this.getDegree(); i++) {
+		for (int i = 0; i < this.getDegree() + 1; i++) {
 			val += this.getCoefficient(i) * Math.pow(x, i);
 		}
 		return val;
@@ -126,6 +126,9 @@ public class Polynomial {
 		}
 		double[] derivative = coefficients.clone();
 		shiftLeft(derivative);
+		for (int i = 0; i < derivative.length; i++) {
+			derivative[i] *= (i + 1);
+		}
 		return new Polynomial(derivative);
 	}
 
