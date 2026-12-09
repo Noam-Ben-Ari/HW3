@@ -13,7 +13,7 @@ public abstract class GameObject {
 	protected TransformComponent transformComponent = new TransformComponent();
 	protected VelocityComponent velocityComponent = new VelocityComponent();
 
-	ArrayList<IComponent> components = new ArrayList<IComponent>();
+	private ArrayList<IComponent> components = new ArrayList<IComponent>();
 
 	private boolean shouldDelete = false;
 
